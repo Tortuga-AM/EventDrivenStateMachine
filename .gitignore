@@ -1,5 +1,7 @@
-*.json
 *.toml
+
+# Java build artifacts
+java/target/
 /examples/AutomaticGate/build
 /examples/AutomaticGate/.vscode
 /examples/TestBlinky/build

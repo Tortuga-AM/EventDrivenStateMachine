@@ -36,9 +36,9 @@ public class State {
     private int index;
     private boolean timedOut;
 
-    private final Runnable onEntering;
-    private final Runnable onLeaving;
-    private final Runnable onRunning;
+    private Runnable onEntering;
+    private Runnable onLeaving;
+    private Runnable onRunning;
 
     private final List<Transition> transitions = new ArrayList<>();
     private final List<Action> actions = new ArrayList<>();
@@ -313,6 +313,15 @@ public class State {
     // -----------------------------------------------------------------------
     // Package-private field access used by StateMachine
     // -----------------------------------------------------------------------
+
+    /** Sets the on-enter callback (replaces any previously set value). */
+    public void setOnEnter(Runnable callback) { this.onEntering = callback; }
+
+    /** Sets the on-exit callback (replaces any previously set value). */
+    public void setOnExit(Runnable callback) { this.onLeaving = callback; }
+
+    /** Sets the on-run callback (replaces any previously set value). */
+    public void setOnRun(Runnable callback) { this.onRunning = callback; }
 
     void setEnterTime(long time) { this.enterTime = time; }
     void setTimedOut(boolean value) { this.timedOut = value; }
